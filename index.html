@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 1s ease;
+            overflow: hidden;
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+            background: black;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .start-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .start-button {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 25px 80px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Celebration Screen */
+        .celebration-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .celebration-screen.active {
+            display: flex;
+        }
+
+        /* Fireworks Canvas */
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Message Card */
+        .message-card {
+            position: relative;
+            z-index: 10;
+            background: linear-gradient(135deg, #20b2aa 0%, #3ddad7 50%, #7fffd4 100%);
+            max-width: 450px;
+            width: 85%;
+            padding: 35px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(32, 178, 170, 0.5);
+            opacity: 0;
+            animation: cardAppear 1.5s ease-out 1s forwards;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .birthday-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .birthday-message {
+            font-size: 1.05rem;
+            color: white;
+            line-height: 1.7;
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .birthday-message strong {
+            font-weight: 600;
+        }
+
+        .emoji-decoration {
+            text-align: center;
+            font-size: 2rem;
+            margin: 15px 0;
+        }
+
+        /* Floating Balloons */
+        .balloons-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            display: none;
+        }
+
+        .balloons-container.active {
+            display: block;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            font-size: 3.5rem;
+            animation: floatUp 12s ease-in infinite;
+        }
+
+        .balloon:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(2) {
+            left: 25%;
+            animation-delay: 2s;
+        }
+
+        .balloon:nth-child(3) {
+            left: 40%;
+            animation-delay: 4s;
+        }
+
+        .balloon:nth-child(4) {
+            left: 55%;
+            animation-delay: 3s;
+        }
+
+        .balloon:nth-child(5) {
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(6) {
+            left: 85%;
+            animation-delay: 5s;
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -150px;
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            25% {
+                transform: translateX(30px) rotate(5deg);
+            }
+            50% {
+                transform: translateX(-30px) rotate(-5deg);
+            }
+            75% {
+                transform: translateX(20px) rotate(3deg);
+            }
+            100% {
+                bottom: 110vh;
+                transform: translateX(-20px) rotate(-3deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .start-title {
+                font-size: 3rem;
+            }
+
+            .start-emoji {
+                font-size: 4rem;
+            }
+
+            .start-button {
+                padding: 18px 50px;
+                font-size: 1.3rem;
+            }
+
+            .birthday-title {
+                font-size: 1.9rem;
+            }
+
+            .birthday-message {
+                font-size: 1rem;
+            }
+
+            .message-card {
+                padding: 30px 25px;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .start-button {
+                padding: 20px 60px;
+                font-size: 1.5rem;
+            }
+
+            .birthday-title {
+                font-size: 1.7rem;
+            }
+
+            .birthday-message {
+                font-size: 0.95rem;
+            }
+
+            .message-card {
+                padding: 25px 20px;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+        <button class="start-button" id="startButton">Click on it</button>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div class="celebration-screen" id="celebrationScreen">
+        <canvas id="fireworks"></canvas>
+        
+        <!-- Floating Balloons -->
+        <div class="balloons-container" id="balloonsContainer">
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+            <div class="balloon">🎈</div>
+        </div>
+        
+        <div class="message-card">
+            <h2 class="birthday-title">Happy Birthday Zumar! 🎂</h2>
+            <div class="emoji-decoration">✨ 🎉 ✨</div>
+            <p class="birthday-message">
+                Dear Zumar, on this special day, I want you to know how truly <strong>amazing and wonderful</strong> you are! 
+                Your kindness and beautiful soul light up everyone around you. 
+                May this year bring you <strong>endless happiness</strong>, incredible adventures, and all the dreams your heart desires. 
+                <strong>Wishing you the most magical birthday filled with love and unforgettable moments!</strong> 🌟💖
+            </p>
+            <div class="emoji-decoration">🎈 🎊 🎈</div>
+        </div>
+    </div>
+
+    <script>
+        const startButton = document.getElementById('startButton');
+        const startScreen = document.getElementById('startScreen');
+        const celebrationScreen = document.getElementById('celebrationScreen');
+        const balloonsContainer = document.getElementById('balloonsContainer');
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+
+        // Button Click Event
+        startButton.addEventListener('click', () => {
+            // Hide start screen
+            startScreen.classList.add('hidden');
+            
+            // Show celebration screen after 1 second
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                celebrationScreen.classList.add('active');
+                balloonsContainer.classList.add('active');
+                startFireworks();
+            }, 1000);
+        });
+
+        // Fireworks Animation
+        function startFireworks() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const fireworks = [];
+            const particles = [];
+
+            class Firework {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height;
+                    this.targetY = Math.random() * canvas.height * 0.6;
+                    this.speed = Math.random() * 5 + 3;
+                    this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                }
+
+                update() {
+                    this.y -= this.speed;
+                    if (this.y <= this.targetY) {
+                        this.explode();
+                        return false;
+                    }
+                    return true;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+
+                explode() {
+                    const particleCount = 100;
+                    for (let i = 0; i < particleCount; i++) {
+                        particles.push(new Particle(this.x, this.y, this.color));
+                    }
+                }
+            }
+
+            class Particle {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.color = color;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.speed = Math.random() * 8 + 2;
+                    this.friction = 0.95;
+                    this.gravity = 0.4;
+                    this.opacity = 1;
+                    this.decay = Math.random() * 0.03 + 0.01;
+                }
+
+                update() {
+                    this.speed *= this.friction;
+                    this.x += Math.cos(this.angle) * this.speed;
+                    this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                    this.opacity -= this.decay;
+                    return this.opacity > 0;
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.opacity;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            function animate() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Create new fireworks
+                if (Math.random() < 0.05) {
+                    fireworks.push(new Firework());
+                }
+
+                // Update and draw fireworks
+                for (let i = fireworks.length - 1; i >= 0; i--) {
+                    if (fireworks[i].update()) {
+                        fireworks[i].draw();
+                    } else {
+                        fireworks.splice(i, 1);
+                    }
+                }
+
+                // Update and draw particles
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    if (particles[i].update()) {
+                        particles[i].draw();
+                    } else {
+                        particles.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            if (celebrationScreen.classList.contains('active')) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+    </script>
+</body>
+</html>
